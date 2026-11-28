@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { ChevronRight, Pill } from "lucide-react";
-import PharmaCapsule from "@/components/PharmaCapsule";
 import JsonLd from "@/components/JsonLd";
-import QtSimulator from "@/components/QtSimulator";
+import { DeferredPharmaCapsule, DeferredQtSimulator } from "@/components/DeferredRouteInteractions";
 import { BUTTON, Disclosure, FactRows, CRUMB_LINK, LINK, PaperSection } from "@/components/paper/Editorial";
 import { pharmaDeuxJsonLd } from "@/lib/structuredData";
 import { defineContent, localizedPath, type Locale } from "@/i18n/config";
@@ -759,7 +758,7 @@ export default function PharmaDeuxView({ locale }: { locale: Locale }) {
             </div>
           </div>
           <div className="mt-8 sm:mt-12">
-            <PharmaCapsule locale={locale} layout="workspace" />
+            <DeferredPharmaCapsule locale={locale} />
           </div>
         </div>
       </section>
@@ -779,7 +778,7 @@ export default function PharmaDeuxView({ locale }: { locale: Locale }) {
             </dl>
           </div>
           <div className="panel-dark min-w-0 [color-scheme:dark] lg:col-span-8">
-            <QtSimulator locale={locale} />
+            <DeferredQtSimulator locale={locale} />
           </div>
         </div>
       </PaperSection>

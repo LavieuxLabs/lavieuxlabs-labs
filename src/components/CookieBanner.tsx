@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
 import { Cookie, X } from "lucide-react";
 import { CONSENT_STORAGE_KEY as CONSENT_KEY } from "@/lib/site";
 import { isPaperPath } from "@/lib/surface";
@@ -362,19 +361,15 @@ export default function CookieBanner({ locale }: { locale: Locale }) {
   };
 
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.div
+        <div
           role="dialog"
           aria-modal="false"
           aria-labelledby="cookie-title"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 24 }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          aria-hidden={!visible}
+          inert={!visible}
           // From 640 px the banner is a thin strip as wide as the page content (max-w-7xl and the page gutters):
           // text on the left, buttons on the right. The wrapper spans the gutters, so only the panel takes clicks.
-          className="pointer-events-none fixed inset-x-3 bottom-3 z-[60] print:hidden sm:inset-x-0 sm:bottom-5 sm:mx-auto sm:max-w-7xl sm:px-6 lg:px-8"
+          className={`cookie-banner-motion pointer-events-none fixed inset-x-3 bottom-3 z-[60] print:hidden sm:inset-x-0 sm:bottom-5 sm:mx-auto sm:max-w-7xl sm:px-6 lg:px-8 ${visible ? "is-open" : ""}`}
         >
           <div
             ref={panelRef}
@@ -422,15 +417,12 @@ export default function CookieBanner({ locale }: { locale: Locale }) {
                 .
               </p>
 
-              <AnimatePresence initial={false}>
-                {customizing && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.25 }}
-                    className="overflow-hidden"
-                  >
+              <div
+                aria-hidden={!customizing}
+                inert={!customizing}
+                className={`cookie-customizer-grid ${customizing ? "is-open" : ""}`}
+              >
+                <div className="min-h-0 overflow-hidden">
                     {/* In the wide strip the categories sit side by side, so the open panel stays short. */}
                     <ul className={`mt-4 divide-y rounded-xl border sm:mt-3 lg:flex lg:divide-x lg:divide-y-0 ${t.list}`}>
                       {categories.map((cat) => (
@@ -454,9 +446,8 @@ export default function CookieBanner({ locale }: { locale: Locale }) {
                         </li>
                       ))}
                     </ul>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                </div>
+              </div>
             </div>
 
             {/* 44 px targets on touch screens at any width; the compact 36 px row only with a mouse or trackpad. */}
@@ -496,8 +487,6 @@ export default function CookieBanner({ locale }: { locale: Locale }) {
               </button>
             </div>
           </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+        </div>
   );
 }

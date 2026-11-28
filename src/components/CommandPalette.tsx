@@ -64,7 +64,15 @@ const fold = (text: string) =>
     .replace(/[̀-ͯ]/g, "")
     .replace(/[^a-z0-9]/g, "");
 
-export default function CommandPalette({ locale, tone = "dark" }: { locale: Locale; tone?: "dark" | "paper" }) {
+export default function CommandPalette({
+  locale,
+  tone = "dark",
+  initialOpen = false,
+}: {
+  locale: Locale;
+  tone?: "dark" | "paper";
+  initialOpen?: boolean;
+}) {
   const t = copy[locale];
   const router = useRouter();
   const pathname = stripLocale(usePathname());
@@ -73,7 +81,7 @@ export default function CommandPalette({ locale, tone = "dark" }: { locale: Loca
   // The portal target only exists in the browser; prerender and hydration render no dialog.
   const mounted = useClientValue(() => true, false);
   const listId = useId();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(initialOpen);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);

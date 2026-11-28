@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ChevronRight, ShieldCheck } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
-import ClaimSimulator from "@/components/ClaimSimulator";
+import { DeferredClaimSimulator } from "@/components/DeferredRouteInteractions";
 import RevealHashTarget from "@/components/paper/RevealHashTarget";
 import { Figure } from "@/components/home/HomeFigures";
 import { BUTTON, CRUMB_LINK, LINK, PaperSection } from "@/components/paper/Editorial";
@@ -621,7 +621,7 @@ export default function ShieldView({ locale }: { locale: Locale }) {
             </dl>
           </div>
           <div className="panel-dark min-w-0 [color-scheme:dark] lg:col-span-8">
-            <ClaimSimulator locale={locale} />
+            <DeferredClaimSimulator locale={locale} />
           </div>
         </div>
       </PaperSection>
