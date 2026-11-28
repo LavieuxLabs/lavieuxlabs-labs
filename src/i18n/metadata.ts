@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/site";
-import { defaultLocale, localizedPath, locales, type Locale } from "@/i18n/config";
+import { defaultLocale, localizedPath, locales, ogLocale, type Locale } from "@/i18n/config";
 
 /** Absolute URL of a locale-free path in the given locale. */
 export function absoluteUrl(locale: Locale, path: string): string {
@@ -24,10 +24,20 @@ type PageCopy = { title?: string; description: string };
  * cannot set these because it does not know which page it wraps.
  */
 export function defineMetadata(path: string, copy: Record<Locale, PageCopy>): Record<Locale, Metadata> {
-  const build = (locale: Locale): Metadata => ({
-    ...(copy[locale].title ? { title: copy[locale].title } : {}),
-    description: copy[locale].description,
-    alternates: { canonical: absoluteUrl(locale, path), languages: languageAlternates(path) },
-  });
+  const build = (locale: Locale): Metadata => {
+    const url = absoluteUrl(locale, path);
+    return {
+      ...(copy[locale].title ? { title: copy[locale].title } : {}),
+      description: copy[locale].description,
+      alternates: { canonical: url, languages: languageAlternates(path) },
+      openGraph: {
+        url,
+        type: "website",
+        locale: ogLocale[locale],
+        alternateLocale: locales.filter((candidate) => candidate !== locale).map((candidate) => ogLocale[candidate]),
+        siteName: "LavieuxLabs",
+      },
+    };
+  };
   return { tr: build("tr"), en: build("en") };
 }

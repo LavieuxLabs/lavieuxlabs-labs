@@ -27,6 +27,8 @@ const copy = defineContent({
       "HL7 FHIR",
     ],
     home: "Ana sayfa",
+    about: "Hakkımızda",
+    contact: "İletişim",
     pharma: {
       subCategory: "Klinik karar destek sistemi (CDSS)",
       description:
@@ -62,6 +64,8 @@ const copy = defineContent({
       "HL7 FHIR",
     ],
     home: "Home",
+    about: "About",
+    contact: "Contact",
     pharma: {
       subCategory: "Clinical decision support system (CDSS)",
       description:
@@ -159,6 +163,44 @@ function breadcrumb(locale: Locale, name: string, path: string) {
       { "@type": "ListItem", position: 2, name, item: absoluteUrl(locale, path) },
     ],
   };
+}
+
+function organizationPageJsonLd(
+  locale: Locale,
+  path: "/about" | "/contact",
+  type: "AboutPage" | "ContactPage",
+  name: string,
+  description: string,
+) {
+  const url = absoluteUrl(locale, path);
+  const breadcrumbId = `${url}#breadcrumb`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      organization(locale),
+      {
+        "@type": type,
+        "@id": `${url}#webpage`,
+        url,
+        name,
+        description,
+        inLanguage: inLanguage[locale],
+        isPartOf: { "@id": `${absoluteUrl(locale, "/")}#website` },
+        mainEntity: { "@id": ORG_ID },
+        publisher: { "@id": ORG_ID },
+        breadcrumb: { "@id": breadcrumbId },
+      },
+      { ...breadcrumb(locale, name, path), "@id": breadcrumbId },
+    ],
+  };
+}
+
+export function aboutJsonLd(locale: Locale, description: string) {
+  return organizationPageJsonLd(locale, "/about", "AboutPage", copy[locale].about, description);
+}
+
+export function contactJsonLd(locale: Locale, description: string) {
+  return organizationPageJsonLd(locale, "/contact", "ContactPage", copy[locale].contact, description);
 }
 
 export function pharmaDeuxJsonLd(locale: Locale) {

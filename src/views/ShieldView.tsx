@@ -14,12 +14,12 @@ export const metadata = defineMetadata("/initiatives/shield", {
   tr: {
     title: "Shield",
     description:
-      "Hastane fatura ve provizyon kalemlerini gönderimden önce SUT ve SGK kurallarına göre denetleyen prototip. Gerçek faturalarda doğrulanmadı.",
+      "Tarık Ziya Eren'in bağımsız prototipi Shield, hastane fatura kalemlerini SUT ve SGK kurallarına göre gönderim öncesinde denetler; henüz doğrulanmadı.",
   },
   en: {
     title: "Shield",
     description:
-      "A prototype that checks hospital billing items against SUT and SGK rules before submission. Not validated on real claims.",
+      "Shield, an independent prototype by Tarık Ziya Eren, checks hospital claim items against SUT and SGK rules before submission; it is not yet validated.",
   },
 });
 

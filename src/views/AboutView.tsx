@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import CopyEmail from "@/components/CopyEmail";
+import JsonLd from "@/components/JsonLd";
 import LocationMap from "@/components/LocationMap";
 import { BUTTON, Disclosure, FOCUS, FactRows, CRUMB_LINK, LINK, PaperSection, TEXT_ACTION } from "@/components/paper/Editorial";
 import { organizationProfile } from "@/lib/site";
@@ -9,17 +10,18 @@ import { TEAM, teamCopy } from "@/lib/team";
 import { defineContent, localizedPath, type Locale } from "@/i18n/config";
 import { defineMetadata } from "@/i18n/metadata";
 import { testsLabel, trlLabel } from "@/lib/metrics";
+import { aboutJsonLd } from "@/lib/structuredData";
 
 export const metadata = defineMetadata("/about", {
   tr: {
     title: "Hakkımızda",
     description:
-      "LavieuxLabs, Konya Teknik Üniversitesi öğrencilerinin kurduğu, henüz şirketleşmemiş bağımsız bir Ar-Ge girişimidir. PharmaDeux ilaç güvenliğine, Shield hastane faturalamasına odaklanır.",
+      "LavieuxLabs, Konya Teknik Üniversitesi öğrencilerinin bağımsız Ar-Ge girişimidir. PharmaDeux ekip projesi; Shield, Tarık Ziya Eren'in bağımsız projesidir.",
   },
   en: {
     title: "About",
     description:
-      "LavieuxLabs is an independent R&D venture founded by students of Konya Technical University and not yet incorporated. PharmaDeux focuses on medication safety and Shield on hospital billing.",
+      "LavieuxLabs is an independent student R&D venture at Konya Technical University. PharmaDeux is the team project; Shield is Tarık Ziya Eren's own project.",
   },
 });
 
@@ -360,6 +362,8 @@ export default function AboutView({ locale }: { locale: Locale }) {
 
   return (
     <main id="main" className="surface-paper relative flex-1 bg-paper text-ink">
+      <JsonLd data={aboutJsonLd(locale, metadata[locale].description as string)} />
+
       {/* Hero: who we are and where the work stands; the summary sits beside it on wide screens. */}
       <section aria-labelledby="hero-title" className="pt-16">
         <div className="mx-auto grid max-w-7xl gap-x-10 gap-y-10 px-4 pt-6 pb-12 sm:px-6 sm:pt-12 sm:pb-20 lg:grid-cols-12 lg:px-8">

@@ -1,24 +1,35 @@
-import { IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from "next/font/google";
+import localFont from "next/font/local";
 
 // Shared by both root layouts and the global 404 so every document loads the same font files.
 // Roles: sans = body and cards, serif = hero and section titles, mono = numbers that are data.
-export const fontSans = IBM_Plex_Sans({
+export const fontSans = localFont({
+  src: [
+    { path: "../app/fonts/IBMPlexSans-Regular.woff", weight: "400", style: "normal" },
+    { path: "../app/fonts/IBMPlexSans-SemiBold.woff", weight: "600", style: "normal" },
+  ],
   variable: "--font-brand-sans",
-  subsets: ["latin", "latin-ext"],
+  display: "swap",
+  fallback: ["Arial", "sans-serif"],
 });
 
-// Variable weight + optical size axis, so headings keep the 600 weight and large sizes get display cuts.
-export const fontSerif = Newsreader({
+// The repository contains the 72 pt display cut at medium weight; heavier headings use browser synthesis.
+export const fontSerif = localFont({
+  src: "../app/fonts/Newsreader72pt-Medium.ttf",
+  weight: "500",
+  style: "normal",
   variable: "--font-brand-serif",
-  subsets: ["latin", "latin-ext"],
-  axes: ["opsz"],
+  display: "swap",
+  fallback: ["Georgia", "serif"],
 });
 
-// Plex Mono is not variable; load only the weights numbers use.
-export const fontMono = IBM_Plex_Mono({
+// The local Plex Mono asset is the medium cut used for tabular data throughout the site.
+export const fontMono = localFont({
+  src: "../app/fonts/IBMPlexMono-Medium.woff",
+  weight: "500",
+  style: "normal",
   variable: "--font-brand-mono",
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600"],
+  display: "swap",
+  fallback: ["Consolas", "monospace"],
 });
 
 export const fontVariables = `${fontSans.variable} ${fontSerif.variable} ${fontMono.variable}`;

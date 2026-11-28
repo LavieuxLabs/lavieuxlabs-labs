@@ -2,10 +2,12 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import ContactExperience, { ContactExperienceFromParams } from "@/components/ContactExperience";
+import JsonLd from "@/components/JsonLd";
 import PilotProtocol from "@/components/PilotProtocol";
 import { CRUMB_LINK } from "@/components/paper/Editorial";
 import { defineContent, localizedPath, type Locale } from "@/i18n/config";
 import { defineMetadata } from "@/i18n/metadata";
+import { contactJsonLd } from "@/lib/structuredData";
 
 export const metadata = defineMetadata("/contact", {
   tr: {
@@ -46,6 +48,8 @@ export default function ContactView({ locale }: { locale: Locale }) {
   // Who we are, where the projects stand and what a request is not; beside the path choice on wide screens.
   return (
     <main id="main" className="surface-paper relative flex-1 bg-paper text-ink">
+      <JsonLd data={contactJsonLd(locale, metadata[locale].description as string)} />
+
       {/* Hero: what the page is for. The three ways in follow straight away. */}
       <section aria-labelledby="hero-title" className="pt-16">
         <div className="mx-auto max-w-7xl text-center px-4 pt-6 pb-8 sm:px-6 sm:pt-12 sm:pb-12 lg:px-8">

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { SITE_URL } from "@/lib/site";
 import { defineContent, locales, ogLocale, type Locale } from "@/i18n/config";
 
@@ -30,3 +30,10 @@ export function rootMetadata(locale: Locale): Metadata {
     twitter: { card: "summary_large_image" },
   };
 }
+
+export const rootViewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f7f4" },
+    { media: "(prefers-color-scheme: dark)", color: "#080a0f" },
+  ],
+};
