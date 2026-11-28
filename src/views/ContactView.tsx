@@ -1,7 +1,6 @@
-import { Suspense } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import ContactExperience, { ContactExperienceFromParams } from "@/components/ContactExperience";
+import { DeferredContactExperience } from "@/components/DeferredRouteInteractions";
 import JsonLd from "@/components/JsonLd";
 import PilotProtocol from "@/components/PilotProtocol";
 import { CRUMB_LINK } from "@/components/paper/Editorial";
@@ -81,9 +80,7 @@ export default function ContactView({ locale }: { locale: Locale }) {
       </section>
 
       <div className="pb-16 sm:pb-24">
-        <Suspense fallback={<ContactExperience locale={locale} tone="paper" />}>
-          <ContactExperienceFromParams locale={locale} tone="paper" />
-        </Suspense>
+        <DeferredContactExperience locale={locale} />
       </div>
 
       <PilotProtocol locale={locale} tone="paper" />

@@ -3,11 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, ChevronDown, Menu, Pill, ShieldCheck, X } from "lucide-react";
 import LanguageSwitch from "@/components/LanguageSwitch";
 import ThemeToggle from "@/components/ThemeToggle";
-import CommandPalette from "@/components/CommandPalette";
+import DeferredCommandPalette from "@/components/DeferredCommandPalette";
 import { navigation } from "@/lib/site";
 import { isPaperPath } from "@/lib/surface";
 import { localizedPath, stripLocale, type Locale } from "@/i18n/config";
@@ -140,16 +139,12 @@ function ProductsMenu({ active, locale, tone }: { active: boolean; locale: Local
         <ChevronDown aria-hidden="true" className={`h-3.5 w-3.5 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
       </button>
 
-      <div id="products-menu">
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: 6, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 6, scale: 0.98 }}
-            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute top-full left-1/2 w-[400px] -translate-x-1/2 pt-3"
-          >
+      <div
+        id="products-menu"
+        aria-hidden={!open}
+        inert={!open}
+        className={`nav-products-popover absolute top-full left-1/2 w-[400px] pt-3 ${open ? "is-open" : ""}`}
+      >
             <div className={`overflow-hidden rounded-2xl border ${tone.panel}`}>
               <ul className="p-2">
                 {nav.products.map((p) => {
@@ -190,9 +185,6 @@ function ProductsMenu({ active, locale, tone }: { active: boolean; locale: Local
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
       </div>
     </div>
   );
@@ -250,7 +242,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
           </ul>
 
           <div className="flex items-center gap-3">
-            <CommandPalette locale={locale} tone={surface} />
+            <DeferredCommandPalette locale={locale} tone={surface} />
             <ThemeToggle locale={locale} tone={surface} />
             <LanguageSwitch locale={locale} tone={surface} className="hidden md:flex" />
 
@@ -276,16 +268,12 @@ export default function Navbar({ locale }: { locale: Locale }) {
         </nav>
       </div>
 
-      <div id="mobile-menu">
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
-            className={`border-b md:hidden ${tone.bar}`}
-          >
+      <div
+        id="mobile-menu"
+        aria-hidden={!open}
+        inert={!open}
+        className={`nav-mobile-panel overflow-y-auto border-b md:hidden ${tone.bar} ${open ? "is-open" : ""}`}
+      >
             <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6">
               <p className={`px-2 pt-2 pb-1 text-[11px] font-medium tracking-wider uppercase ${tone.label}`}>{nav.productsLabel}</p>
               <ul>
@@ -337,9 +325,6 @@ export default function Navbar({ locale }: { locale: Locale }) {
                 <LanguageSwitch locale={locale} tone={surface} />
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
       </div>
     </header>
   );
