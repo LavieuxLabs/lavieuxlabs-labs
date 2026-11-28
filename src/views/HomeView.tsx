@@ -8,11 +8,11 @@ import { defineMetadata } from "@/i18n/metadata";
 export const metadata = defineMetadata("/", {
   tr: {
     description:
-      "LavieuxLabs, ilaç güvenliği ve hastane faturalaması için iki prototip geliştiren bağımsız bir öğrenci Ar-Ge girişimidir.",
+      "LavieuxLabs, PharmaDeux ile reçete anında ilaç güvenliğini kontrol ediyor; sitede Tarık Ziya Eren'in bağımsız fatura denetim projesi Shield da yer alıyor.",
   },
   en: {
     description:
-      "LavieuxLabs is an independent student R&D venture developing two prototypes for medication safety and hospital billing.",
+      "LavieuxLabs builds PharmaDeux for medication safety at prescribing; the site also presents Shield, Tarık Ziya Eren's independent claim-audit project.",
   },
 });
 
